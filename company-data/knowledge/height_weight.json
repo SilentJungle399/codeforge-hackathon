@@ -1,0 +1,64 @@
+[
+  {
+    "id": "kb-height-weight-explanation",
+    "title": "Height and Weight Measurements",
+    "content": "This field collects the physical height in centimeters (cm) and weight in kilograms (kg) of the insured person. It provides standard physical baseline parameters.",
+    "content_type": "field_explanation",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "height_weight"
+    ],
+    "applicable_stage_ids": [
+      "personal_details"
+    ],
+    "source_ids": [
+      "src-public-who-bmi-standards",
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-height-weight-purpose",
+    "title": "Why Height and Weight Are Requested",
+    "content": "Insurers use height and weight to calculate Body Mass Index (BMI = weight in kg divided by height in meters squared). BMI serves as an objective demographic indicator to assess whether standard mortality and morbidity tables apply, or if medical tele-underwriting is necessary.",
+    "content_type": "field_purpose",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "height_weight"
+    ],
+    "applicable_stage_ids": [
+      "personal_details"
+    ],
+    "source_ids": [
+      "src-public-who-bmi-standards",
+      "src-irdai-health-reg-2016"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-height-weight-no-medical-diagnosis",
+    "title": "Assistant Medical Guardrail Regarding Height and Weight",
+    "content": "The onboarding assistant can explain why height and weight are requested and how BMI is computed, but it does NOT provide clinical medical assessments, dietary advice, obesity diagnosis, or predict underwriting ratings.",
+    "content_type": "faq",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "height_weight"
+    ],
+    "applicable_stage_ids": [
+      "personal_details"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  }
+]

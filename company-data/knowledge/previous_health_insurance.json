@@ -1,0 +1,64 @@
+[
+  {
+    "id": "kb-prev-insurance-explanation",
+    "title": "Previous Health Insurance Field Meaning",
+    "content": "This field asks whether the applicant or any family member currently holds an active health insurance policy or held one with another insurer in the past 12 months. It is used to determine eligibility for portability and continuity of benefits.",
+    "content_type": "field_explanation",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "previous_health_insurance"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-irdai-health-reg-2016",
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-prev-insurance-purpose",
+    "title": "Why Previous Health Insurance Information is Needed",
+    "content": "Under regulatory portability guidelines, policyholders who switch insurance companies are entitled to carry forward the credit gained for waiting periods already served (such as the initial 30-day waiting period, specific illness waiting periods, and pre-existing disease waiting periods) up to the previously insured sum.",
+    "content_type": "field_purpose",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "previous_health_insurance"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-irdai-health-reg-2016"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-prev-insurance-portability-benefit",
+    "title": "Portability and Waiting Period Waiver Rules",
+    "content": "If you are transferring an active policy without a break in coverage, the continuous years spent under your prior policy count towards the 36-month pre-existing condition and 24-month specific illness waiting periods in this plan. If previous coverage lapsed more than 30 days before application, portability credits cannot be granted and standard waiting periods will restart.",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "previous_health_insurance"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-irdai-health-reg-2016",
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  }
+]

@@ -1,0 +1,33 @@
+======================================================================
+COMPANY DATA PACK VALIDATION REPORT
+======================================================================
+Status: PASSED [VALID]
+
+Summary Statistics:
+  - Sources count: 5
+  - Products count: 1
+  - Forms count: 1
+  - Form fields count: 18
+  - Assisted fields count: 9
+  - Approved knowledge records: 37
+  - Draft knowledge records: 2
+
+Notices & Confirmations:
+  [OK] All 9 required initial demonstration help topics are present in the form definition:
+       1. policy_type
+       2. sum_insured
+       3. policy_period
+       4. relationship_to_proposer
+       5. occupation
+       6. height_weight
+       7. pre_existing_conditions
+       8. previous_illnesses_treatments
+       9. previous_health_insurance
+  [OK] Draft/unapproved records detected (2): ['kb-draft-critical-illness-rider', 'kb-draft-wellness-rewards-program'].
+       Isolation verified: these records are marked draft and must remain excluded from agent grounding context.
+  [OK] All 9 required help topics have approved knowledge records ready for agent grounding.
+  [OK] Synthetic company and demo product disclosures verified.
+  [OK] Referential integrity intact: all referenced sources, stages, sections, fields, and products exist.
+
+No errors detected. Data pack strictly satisfies PROJECT-SPEC.md contracts.
+======================================================================

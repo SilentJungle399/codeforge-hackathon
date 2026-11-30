@@ -1,0 +1,83 @@
+[
+  {
+    "id": "kb-sum-insured-explanation",
+    "title": "Sum Insured Definition and Meaning",
+    "content": "Sum Insured is the maximum financial amount the insurer will pay for all admissible hospitalization and medical expenses during a single policy year. If total eligible medical bills within the year exceed this amount, the policyholder must bear the excess expenses out-of-pocket.",
+    "content_type": "field_explanation",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-irdai-health-reg-2016",
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-sum-insured-purpose",
+    "title": "Why Sum Insured is Requested",
+    "content": "Sum Insured defines the ceiling of financial protection chosen by the customer. It directly determines the premium cost and dictates benefit caps such as room rent limits.",
+    "content_type": "field_purpose",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-sum-insured-available-tiers",
+    "title": "Available Sum Insured Options in CareGuard Demo",
+    "content": "The CareGuard Shield Plan (Demo) offers four approved Sum Insured tiers: ₹3,00,000 (3 Lakhs), ₹5,00,000 (5 Lakhs), ₹10,00,000 (10 Lakhs), and ₹15,00,000 (15 Lakhs).",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-sum-insured-room-rent-link",
+    "title": "How Sum Insured Affects Room Rent Capping",
+    "content": "For Sum Insured tiers of ₹3,00,000 and ₹5,00,000, daily hospital room rent is capped at 1% of the Sum Insured per day (₹3,000/day and ₹5,000/day respectively). If an insured person occupies a room with higher rent, proportionate deduction applies across overall hospital charges. In contrast, tiers of ₹10,00,000 and ₹15,00,000 provide single private AC room coverage without proportionate room rent capping.",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  }
+]

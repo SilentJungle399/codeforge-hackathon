@@ -1,0 +1,99 @@
+{
+  "id": "careguard-shield-health",
+  "name": "CareGuard Shield Health Plan (Demo)",
+  "product_type": "health_insurance",
+  "is_synthetic": true,
+  "is_demo": true,
+  "status": "approved",
+  "version": "1.0.0",
+  "description": "Comprehensive retail health insurance indemnity policy designed for demo onboarding.",
+  "disclaimer": "SYNTHETIC DEMO PRODUCT: This policy schedule and terms are synthetic representations engineered exclusively for testing and demonstrating the onboarding assistant. They do not constitute an offer of insurance from any authorized carrier.",
+  "source_ids": [
+    "src-careguard-shield-spec-synthetic",
+    "src-irdai-health-reg-2016",
+    "src-irdai-ped-guidelines-2020"
+  ],
+  "supported_policy_types": [
+    "individual",
+    "family_floater"
+  ],
+  "available_sum_insured_inr": [
+    300000,
+    500000,
+    1000000,
+    1500000
+  ],
+  "available_policy_periods_years": [
+    1,
+    2,
+    3
+  ],
+  "multi_year_discounts": {
+    "1_year": "0% (Standard annual rate)",
+    "2_years": "7.5% discount on total 2-year premium",
+    "3_years": "12.0% discount on total 3-year premium"
+  },
+  "family_floater_definition": {
+    "max_adults": 2,
+    "max_children": 3,
+    "allowed_relationships": [
+      "self",
+      "spouse",
+      "son",
+      "daughter"
+    ],
+    "rule": "One pooled sum insured shared among all enrolled family members. Any member can claim up to the full sum insured in a policy year, but total claims across all members cannot exceed the single sum insured."
+  },
+  "waiting_periods": {
+    "initial_waiting_period_days": 30,
+    "accidental_injury_waiting_period_days": 0,
+    "specific_illnesses_waiting_period_months": 24,
+    "specific_illnesses_list": [
+      "Cataract",
+      "Hernia",
+      "Hydrocele",
+      "Congenital internal diseases",
+      "Piles/Fistula",
+      "Benign prostatic hypertrophy",
+      "Joint replacement unless due to accident"
+    ],
+    "pre_existing_diseases_waiting_period_months": 36
+  },
+  "room_rent_limits": {
+    "sum_insured_300000": "1% of Sum Insured per day (₹3,000/day max for standard room). ICU limit 2% (₹6,000/day max). Proportionate deductions apply if higher room category is chosen.",
+    "sum_insured_500000": "1% of Sum Insured per day (₹5,000/day max for standard room). ICU limit 2% (₹10,000/day max). Proportionate deductions apply if higher room category is chosen.",
+    "sum_insured_1000000_and_above": "Single Private AC Room (No proportionate room rent capping). No capping on ICU charges."
+  },
+  "copay_terms": {
+    "network_hospitals_under_60": "0% (Nil copayment at network hospitals for policyholders aged 60 or under).",
+    "entry_age_over_60": "20% mandatory copayment on all admissible hospital claims for entrants aged over 60 years.",
+    "non_network_hospitals": "10% copayment on planned elective reimbursement claims at non-network hospitals."
+  },
+  "pre_and_post_hospitalization": {
+    "pre_hospitalization_days": 60,
+    "post_hospitalization_days": 90
+  },
+  "day_care_procedures": "All modern day care procedures covered up to Sum Insured (where 24-hour hospitalization is not medically required due to technological advancement).",
+  "ambulance_charges": "Up to ₹2,500 per hospitalization for emergency road ambulance.",
+  "key_benefits": [
+    "Inpatient hospital care (room, nursing, ICU, doctor fees, surgeon fees, OT charges, medicines)",
+    "Pre-hospitalization medical expenses for 60 days prior to admission",
+    "Post-hospitalization medical expenses for 90 days following discharge",
+    "Day care treatments (up to full Sum Insured)",
+    "Emergency road ambulance cover up to ₹2,500 per event",
+    "Cumulative Bonus / No Claim Bonus: 10% increase in Sum Insured for each claim-free year, up to a maximum of 50%"
+  ],
+  "key_exclusions": [
+    "Self-inflicted injury, suicide attempt, or hazardous adventure sports",
+    "Cosmetic, aesthetic, or obesity treatment (unless reconstructive post-accident)",
+    "Treatments resulting from substance abuse, drug or alcohol addiction",
+    "Unproven, experimental or unprescribed treatments",
+    "Dental treatments or eye refractive correction unless hospitalized due to acute accidental injury"
+  ],
+  "explicitly_unapproved_or_missing_details": [
+    "Maternity and newborn child care is NOT covered under this demo tier.",
+    "Outpatient department (OPD) doctor consultations are NOT covered.",
+    "Critical illness lump sum rider is NOT included in the base plan.",
+    "International / overseas emergency treatments are NOT covered."
+  ]
+}

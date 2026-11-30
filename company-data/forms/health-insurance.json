@@ -1,0 +1,410 @@
+{
+  "form_id": "health-insurance-onboarding",
+  "form_version": "1.0.0",
+  "product_type": "health_insurance",
+  "title": "Health Insurance Customer Onboarding Application",
+  "description": "Multi-step onboarding form for CareGuard Health Insurance with contextual AI guidance.",
+  "stages": [
+    {
+      "id": "personal_details",
+      "title": "Personal details",
+      "order": 1,
+      "description": "Basic details of the policy proposer and insured person."
+    },
+    {
+      "id": "product_selection",
+      "title": "Product selection",
+      "order": 2,
+      "description": "Choose the insurance product suited for your health needs."
+    },
+    {
+      "id": "coverage_requirements",
+      "title": "Coverage requirements",
+      "order": 3,
+      "description": "Select policy structure, coverage amount (Sum Insured), and duration."
+    },
+    {
+      "id": "document_upload",
+      "title": "Documents",
+      "order": 4,
+      "description": "Upload identification and proof of address."
+    },
+    {
+      "id": "risk_questionnaire",
+      "title": "Medical history",
+      "order": 5,
+      "description": "Health background, medical history, and pre-existing conditions declarations."
+    }
+  ],
+  "sections": [
+    {
+      "id": "proposer_info",
+      "stage_id": "personal_details",
+      "title": "Proposer Information",
+      "order": 1
+    },
+    {
+      "id": "insured_person_details",
+      "stage_id": "personal_details",
+      "title": "Insured Person Details",
+      "order": 2
+    },
+    {
+      "id": "product_plan",
+      "stage_id": "product_selection",
+      "title": "Plan Selection",
+      "order": 1
+    },
+    {
+      "id": "coverage",
+      "stage_id": "coverage_requirements",
+      "title": "Coverage Terms",
+      "order": 1
+    },
+    {
+      "id": "documents",
+      "stage_id": "document_upload",
+      "title": "Identity & Address Proof",
+      "order": 1
+    },
+    {
+      "id": "medical_declarations",
+      "stage_id": "risk_questionnaire",
+      "title": "Medical & Health Declarations",
+      "order": 1
+    }
+  ],
+  "fields": [
+    {
+      "id": "proposer_full_name",
+      "stage_id": "personal_details",
+      "section_id": "proposer_info",
+      "label": "Full Legal Name",
+      "description": "As per official government identification (e.g. PAN or Passport).",
+      "input_type": "text",
+      "options": [],
+      "required": true,
+      "assistance_enabled": false,
+      "help_topic": null,
+      "validation": {
+        "min_length": 2,
+        "max_length": 100
+      }
+    },
+    {
+      "id": "proposer_email",
+      "stage_id": "personal_details",
+      "section_id": "proposer_info",
+      "label": "Email Address",
+      "description": "Policy documents and communication will be sent here.",
+      "input_type": "text",
+      "options": [],
+      "required": true,
+      "assistance_enabled": false,
+      "help_topic": null,
+      "validation": {
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+      }
+    },
+    {
+      "id": "proposer_mobile",
+      "stage_id": "personal_details",
+      "section_id": "proposer_info",
+      "label": "Mobile Number",
+      "description": "10-digit primary mobile contact number.",
+      "input_type": "text",
+      "options": [],
+      "required": true,
+      "assistance_enabled": false,
+      "help_topic": null,
+      "validation": {
+        "pattern": "^[0-9]{10}$"
+      }
+    },
+    {
+      "id": "relationship_to_proposer",
+      "stage_id": "personal_details",
+      "section_id": "insured_person_details",
+      "label": "Relationship with proposer",
+      "description": "Specify the relationship of the insured individual to the person paying/proposing the policy.",
+      "input_type": "select",
+      "options": [
+        {"value": "self", "label": "Self (I am insuring myself)"},
+        {"value": "spouse", "label": "Spouse / Legal Partner"},
+        {"value": "son", "label": "Son (Dependent Child)"},
+        {"value": "daughter", "label": "Daughter (Dependent Child)"},
+        {"value": "father", "label": "Father"},
+        {"value": "mother", "label": "Mother"}
+      ],
+      "required": true,
+      "assistance_enabled": true,
+      "help_topic": "relationship_to_proposer",
+      "validation": {}
+    },
+    {
+      "id": "occupation",
+      "stage_id": "personal_details",
+      "section_id": "insured_person_details",
+      "label": "Occupation",
+      "description": "Current primary professional activity or employment category of the insured person.",
+      "input_type": "select",
+      "options": [
+        {"value": "salaried", "label": "Salaried Employee / Professional (Desk/Office)"},
+        {"value": "self_employed", "label": "Self-Employed / Business Owner / Consultant"},
+        {"value": "retired", "label": "Retired"},
+        {"value": "homemaker", "label": "Homemaker"},
+        {"value": "student", "label": "Student"},
+        {"value": "hazardous_or_industrial", "label": "Industrial / Heavy Machinery / Field Operations"}
+      ],
+      "required": true,
+      "assistance_enabled": true,
+      "help_topic": "occupation",
+      "validation": {}
+    },
+    {
+      "id": "height_weight",
+      "stage_id": "personal_details",
+      "section_id": "insured_person_details",
+      "label": "Height and weight",
+      "description": "Physical measurements of the insured person for calculating Body Mass Index (BMI).",
+      "input_type": "composite",
+      "composite_fields": [
+        {
+          "id": "height_cm",
+          "label": "Height (cm)",
+          "input_type": "number",
+          "placeholder": "170",
+          "validation": {"min": 50, "max": 250}
+        },
+        {
+          "id": "weight_kg",
+          "label": "Weight (kg)",
+          "input_type": "number",
+          "placeholder": "68",
+          "validation": {"min": 5, "max": 300}
+        }
+      ],
+      "options": [],
+      "required": true,
+      "assistance_enabled": true,
+      "help_topic": "height_weight",
+      "validation": {}
+    },
+    {
+      "id": "selected_product_id",
+      "stage_id": "product_selection",
+      "section_id": "product_plan",
+      "label": "Health Insurance Product",
+      "description": "Select the health insurance plan you wish to enroll in.",
+      "input_type": "select",
+      "options": [
+        {"value": "careguard-shield-health", "label": "CareGuard Shield Health Plan (Demo)"}
+      ],
+      "required": true,
+      "assistance_enabled": false,
+      "help_topic": null,
+      "validation": {}
+    },
+    {
+      "id": "policy_type",
+      "stage_id": "coverage_requirements",
+      "section_id": "coverage",
+      "label": "Policy type — Individual / Family Floater",
+      "description": "Choose whether coverage applies individually to each member or as a shared sum for the entire family.",
+      "input_type": "radio",
+      "options": [
+        {
+          "value": "individual",
+          "label": "Individual Policy (Each person has their own independent Sum Insured)"
+        },
+        {
+          "value": "family_floater",
+          "label": "Family Floater (One single pooled Sum Insured shared among all covered members)"
+        }
+      ],
+      "required": true,
+      "assistance_enabled": true,
+      "help_topic": "policy_type",
+      "validation": {}
+    },
+    {
+      "id": "sum_insured",
+      "stage_id": "coverage_requirements",
+      "section_id": "coverage",
+      "label": "Sum Insured",
+      "description": "The maximum financial coverage limit available for medical expenses during a single policy year.",
+      "input_type": "select",
+      "options": [
+        {"value": "300000", "label": "₹3,00,000 (3 Lakhs)"},
+        {"value": "500000", "label": "₹5,00,000 (5 Lakhs)"},
+        {"value": "1000000", "label": "₹10,00,000 (10 Lakhs)"},
+        {"value": "1500000", "label": "₹15,00,000 (15 Lakhs)"}
+      ],
+      "required": true,
+      "assistance_enabled": true,
+      "help_topic": "sum_insured",
+      "validation": {}
+    },
+    {
+      "id": "policy_period",
+      "stage_id": "coverage_requirements",
+      "section_id": "coverage",
+      "label": "Policy period",
+      "description": "The duration of active insurance coverage before renewal is required.",
+      "input_type": "radio",
+      "options": [
+        {"value": "1", "label": "1 Year (Standard annual coverage)"},
+        {"value": "2", "label": "2 Years (Multi-year lock-in with 7.5% premium discount)"},
+        {"value": "3", "label": "3 Years (Multi-year lock-in with 12% premium discount)"}
+      ],
+      "required": true,
+      "assistance_enabled": true,
+      "help_topic": "policy_period",
+      "validation": {}
+    },
+    {
+      "id": "id_proof_type",
+      "stage_id": "document_upload",
+      "section_id": "documents",
+      "label": "Government ID Proof Type",
+      "description": "Select the government-issued photo identity document you will submit.",
+      "input_type": "select",
+      "options": [
+        {"value": "aadhaar", "label": "Aadhaar Card"},
+        {"value": "pan", "label": "PAN Card"},
+        {"value": "passport", "label": "Passport"}
+      ],
+      "required": true,
+      "assistance_enabled": false,
+      "help_topic": null,
+      "validation": {}
+    },
+    {
+      "id": "id_proof_number",
+      "stage_id": "document_upload",
+      "section_id": "documents",
+      "label": "ID Proof Document Number",
+      "description": "Enter the identification number printed on the selected document.",
+      "input_type": "text",
+      "options": [],
+      "required": true,
+      "assistance_enabled": false,
+      "help_topic": null,
+      "validation": {
+        "min_length": 5,
+        "max_length": 30
+      }
+    },
+    {
+      "id": "pre_existing_conditions",
+      "stage_id": "risk_questionnaire",
+      "section_id": "medical_declarations",
+      "label": "Pre-existing diseases / medical conditions",
+      "description": "Do you or any covered family member have any illness, condition, or injury diagnosed or treated in the past 36/48 months?",
+      "input_type": "radio",
+      "options": [
+        {
+          "value": "no",
+          "label": "No (No diagnosed pre-existing diseases or regular medication)"
+        },
+        {
+          "value": "yes",
+          "label": "Yes (Have pre-existing condition, e.g. hypertension, diabetes, asthma, thyroid, etc.)"
+        }
+      ],
+      "required": true,
+      "assistance_enabled": true,
+      "help_topic": "pre_existing_conditions",
+      "validation": {}
+    },
+    {
+      "id": "pre_existing_details",
+      "stage_id": "risk_questionnaire",
+      "section_id": "medical_declarations",
+      "label": "Pre-existing Condition Details",
+      "description": "If yes, describe condition name, date of diagnosis, and current medications (optional if answered No).",
+      "input_type": "textarea",
+      "options": [],
+      "required": false,
+      "assistance_enabled": false,
+      "help_topic": null,
+      "validation": {
+        "max_length": 500
+      }
+    },
+    {
+      "id": "previous_illnesses_treatments",
+      "stage_id": "risk_questionnaire",
+      "section_id": "medical_declarations",
+      "label": "Previous illnesses, injuries or treatments",
+      "description": "Have you or any covered family member undergone any hospitalization, surgery, or medical investigation in the past 48 months?",
+      "input_type": "radio",
+      "options": [
+        {
+          "value": "no",
+          "label": "No (No past hospitalizations, major surgeries, or ongoing treatments in past 48 months)"
+        },
+        {
+          "value": "yes",
+          "label": "Yes (Undergone surgery, hospitalization, or continuous medical treatment in past 48 months)"
+        }
+      ],
+      "required": true,
+      "assistance_enabled": true,
+      "help_topic": "previous_illnesses_treatments",
+      "validation": {}
+    },
+    {
+      "id": "previous_treatments_details",
+      "stage_id": "risk_questionnaire",
+      "section_id": "medical_declarations",
+      "label": "Previous Treatment Details",
+      "description": "If yes, specify hospitalization reason, year, and recovery status (optional if answered No).",
+      "input_type": "textarea",
+      "options": [],
+      "required": false,
+      "assistance_enabled": false,
+      "help_topic": null,
+      "validation": {
+        "max_length": 500
+      }
+    },
+    {
+      "id": "previous_health_insurance",
+      "stage_id": "risk_questionnaire",
+      "section_id": "medical_declarations",
+      "label": "Previous health insurance",
+      "description": "Have you held health insurance with another insurer within the past 12 months, or are you porting existing coverage?",
+      "input_type": "radio",
+      "options": [
+        {
+          "value": "no",
+          "label": "No (First-time insurance buyer or no active coverage in past 12 months)"
+        },
+        {
+          "value": "yes",
+          "label": "Yes (Currently insured or had policy in past 12 months eligible for portability / waiting period credit)"
+        }
+      ],
+      "required": true,
+      "assistance_enabled": true,
+      "help_topic": "previous_health_insurance",
+      "validation": {}
+    },
+    {
+      "id": "previous_insurer_details",
+      "stage_id": "risk_questionnaire",
+      "section_id": "medical_declarations",
+      "label": "Previous Insurer & Policy Number",
+      "description": "If yes, provide previous insurer name and policy number for portability credit (optional if answered No).",
+      "input_type": "text",
+      "options": [],
+      "required": false,
+      "assistance_enabled": false,
+      "help_topic": null,
+      "validation": {
+        "max_length": 100
+      }
+    }
+  ]
+}

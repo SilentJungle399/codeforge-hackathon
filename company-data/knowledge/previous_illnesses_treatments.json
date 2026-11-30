@@ -1,0 +1,63 @@
+[
+  {
+    "id": "kb-prev-illnesses-explanation",
+    "title": "Previous Illnesses, Injuries or Treatments Meaning",
+    "content": "This question asks whether the insured individual has experienced any past hospitalizations, surgical procedures, fractures/injuries, diagnostic procedures (such as biopsy or angiography), or ongoing medical therapy within the preceding 48 months (4 years).",
+    "content_type": "field_explanation",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "previous_illnesses_treatments"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary",
+      "src-irdai-ped-guidelines-2020"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-prev-illnesses-purpose",
+    "title": "Why Previous Treatments History is Requested",
+    "content": "Medical treatment history indicates whether a previous acute illness has resolved completely or has created an ongoing physiological vulnerability. Disclosing this history protects policy validity and ensures accurate medical underwriting.",
+    "content_type": "field_purpose",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "previous_illnesses_treatments"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-irdai-ped-guidelines-2020"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-prev-illnesses-minor-treatments",
+    "title": "Do Minor Ailments Like Common Cold or Flu Need to Be Declared?",
+    "content": "Short-term minor illnesses such as routine seasonal flu, mild viral fever, or superficial cuts that recovered completely without hospitalization or long-term medication do not typically need declaration unless they involved inpatient hospital admission, surgery, or specialized medical investigation.",
+    "content_type": "faq",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "previous_illnesses_treatments"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  }
+]
