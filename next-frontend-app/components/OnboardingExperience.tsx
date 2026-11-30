@@ -35,35 +35,6 @@ type SocketStatus = "idle" | "connecting" | "connected" | "disconnected" | "erro
 
 type ExperienceProps = { view: "login" | "onboarding" };
 
-function mockMessage(fieldId: string, text: string): string {
-	if (/unknown|not sure|unavailable|human/i.test(text))
-		return "I cannot answer this reliably from the available information. Please speak with a human representative for help with this question.";
-	const fieldName: Record<string, string> = {
-		policy_type:
-			"This field asks which policy structure you want to consider. Individual cover is for one insured person, while a family floater represents a shared cover structure for the people listed. Check the details shown in your application before choosing.",
-		sum_insured:
-			"Sum Insured is the coverage amount shown for the policy. The available choices are listed in this form. I can explain the wording, but I can’t recommend an amount for your circumstances.",
-		policy_period:
-			"Policy period means the duration selected for this policy term. The exact options available to you are displayed in the form.",
-		relationship_to_proposer:
-			"This asks how each person covered is related to the proposer, the person making the application. Select the relationship that accurately describes the person.",
-		occupation:
-			"This field asks you to identify your occupation using the categories shown. Please choose the option that best matches your situation.",
-		height_weight:
-			"The form requests height and weight as part of the information it collects. Enter your own current measurements; I can’t interpret them medically.",
-		pre_existing_conditions:
-			"This field asks you to report medical conditions that existed before this application. Answer based on your own records and the form’s instructions; I can explain terms, but can’t advise what to declare.",
-		previous_illnesses_treatments:
-			"This asks about previous illnesses, injuries, or treatments. Include information requested by the form and use your records if you need to check details.",
-		previous_health_insurance:
-			"This asks whether you have had health insurance coverage before. Use the form’s follow-up questions to provide any additional details requested.",
-	};
-	return (
-		fieldName[fieldId] ||
-		"I can help explain the wording and choices shown for this field. What would you like to know?"
-	);
-}
-
 export default function OnboardingExperience({ view }: ExperienceProps) {
 	const router = useRouter();
 	const [authMode, setAuthMode] = useState<AuthMode>("login");
@@ -277,10 +248,6 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 		setSocketError("");
 		setSocketStatus("connecting");
 		setPending(false);
-		if (MOCK_MODE) {
-			setSocketStatus("connected");
-			return;
-		}
 		try {
 			const conversation = await request<ConversationResponse>(
 				`/applications/${encodeURIComponent(applicationId)}/fields/${encodeURIComponent(
@@ -419,34 +386,6 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 		);
 		setDraft("");
 		setPending(true);
-		if (MOCK_MODE) {
-			const answer = mockMessage(assistantField.id, text);
-			let cursor = 0;
-			const timer = window.setInterval(() => {
-				const delta = answer.slice(cursor, cursor + 8);
-				cursor += 8;
-				setChats((current) => {
-					const updated: ChatMessage[] = appendAssistantDelta(
-						current[assistantField.id] || [],
-						messageId,
-						delta
-					);
-					const withLimit: ChatMessage[] = updated.map((item: ChatMessage) =>
-						item.id === messageId &&
-						item.role === "assistant" &&
-						/cannot answer this reliably/i.test(answer)
-							? { ...item, needsHuman: true }
-							: item
-					);
-					return setFieldMessages(current, assistantField.id, withLimit);
-				});
-				if (cursor >= answer.length) {
-					window.clearInterval(timer);
-					setPending(false);
-				}
-			}, 32);
-			return;
-		}
 		const ws = socketRef.current;
 		if (!ws || ws.readyState !== WebSocket.OPEN) {
 			setPending(false);

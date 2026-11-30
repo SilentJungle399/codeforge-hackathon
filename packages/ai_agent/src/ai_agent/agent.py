@@ -19,7 +19,7 @@ from ai_agent.models import (
     SourceEvent,
     TokenEvent,
 )
-from ai_agent.policy import check_user_message_policy, filter_approved_grounding
+from ai_agent.policy import filter_approved_grounding
 from ai_agent.prompts import NEEDS_HUMAN_PREFIX, build_messages
 
 _MAX_MARKER_BUFFER_LEN = 80
@@ -78,26 +78,11 @@ async def stream_answer(
         )
         return
 
-    policy_decision = check_user_message_policy(parsed_request.user_message)
-    if not policy_decision.allowed:
-        yield NeedsHumanEvent(
-            text=policy_decision.message,
-            reason_code=policy_decision.reason_code,
-        )
-        return
-
     approved_grounding = filter_approved_grounding(
         parsed_request.grounding_context,
         active_field_id=parsed_request.field.id,
         active_product_id=parsed_request.product_id,
     )
-    if not approved_grounding:
-        yield NeedsHumanEvent(
-            text=_DEFAULT_NEEDS_HUMAN_TEXT,
-            reason_code="INSUFFICIENT_APPROVED_INFORMATION",
-        )
-        return
-
     client = llm_client
     if client is None:
         resolved_config = config or AgentConfig.from_env()
