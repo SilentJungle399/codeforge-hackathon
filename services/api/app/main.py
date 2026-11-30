@@ -20,13 +20,13 @@ from .helpers import (
     index_form_fields,
     list_conversation_messages,
 )
+from .company_data import get_company_data
 from .models import (
     Answer,
     Application,
     ConnectionTicket,
     Conversation,
     Customer,
-    ProductRecord,
 )
 from .schemas import AnswersBody, ApplicationBody, LoginBody, RegisterBody
 from .security import (
@@ -40,8 +40,12 @@ from .websocket import router as websocket_router
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    yield
-    await engine.dispose()
+    try:
+        # Fail early if the authoritative JSON pack is missing or invalid.
+        get_company_data()
+        yield
+    finally:
+        await engine.dispose()
 
 
 app = FastAPI(
@@ -51,7 +55,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.web_origin],
+    allow_origins=[origin.strip().rstrip("/") for origin in settings.web_origin.split(",") if origin.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -80,6 +84,17 @@ def _application_response(application: Application) -> dict:
         "current_stage_id": application.current_stage_id,
         "progress": application.progress,
     }
+
+
+def _get_approved_product(product_id: str) -> dict | None:
+    product = get_company_data()["products"].get(product_id)
+    if (
+        product
+        and product.get("status") == "approved"
+        and product.get("product_type") == "health_insurance"
+    ):
+        return product
+    return None
 
 
 @app.post("/api/v1/auth/register", status_code=201)
@@ -131,6 +146,21 @@ async def get_current_identity(
     }
 
 
+@app.get("/api/v1/products")
+async def list_products(
+    _customer: Customer = Depends(current_customer),
+) -> dict:
+    """Return approved health-insurance products from the JSON data pack."""
+    return {
+        "products": [
+            product
+            for product in get_company_data()["products"].values()
+            if product.get("status") == "approved"
+            and product.get("product_type") == "health_insurance"
+        ]
+    }
+
+
 @app.post("/api/v1/applications", status_code=201)
 async def create_or_open_application(
     body: ApplicationBody,
@@ -143,17 +173,15 @@ async def create_or_open_application(
         )
         return _application_response(application)
 
-    form = await get_form_definition(db)
+    form = get_form_definition()
     if not form:
-        raise HTTPException(
-            503, "No form data imported. Import the company-data pack first."
-        )
+        raise HTTPException(503, "Company-data pack has no form definition")
 
     product_id = body.product_id or form.get("product_id")
-    if body.product_id and not await db.get(ProductRecord, body.product_id):
-        raise HTTPException(400, "Unknown product_id")
-    if product_id and not await db.get(ProductRecord, product_id):
-        raise HTTPException(503, "Configured product is not imported")
+    if body.product_id and not _get_approved_product(body.product_id):
+        raise HTTPException(400, "Unknown or unavailable product_id")
+    if product_id and not _get_approved_product(product_id):
+        raise HTTPException(503, "Configured product is missing from company-data")
 
     first_stage = (form.get("stages") or [{}])[0].get("id")
     application = Application(
@@ -195,9 +223,9 @@ async def get_application_form(
     customer: Customer = Depends(current_customer),
 ) -> dict:
     await get_owned_application(db, customer.id, application_id)
-    form = await get_form_definition(db)
+    form = get_form_definition()
     if not form:
-        raise HTTPException(503, "No form data imported")
+        raise HTTPException(503, "Company-data pack has no form definition")
     return form
 
 
@@ -209,7 +237,7 @@ async def save_application_answers(
     customer: Customer = Depends(current_customer),
 ) -> dict:
     application = await get_owned_application(db, customer.id, application_id)
-    form = await get_form_definition(db)
+    form = get_form_definition()
     fields = index_form_fields(form)
 
     unknown_fields = set(body.answers) - set(fields)
@@ -283,7 +311,7 @@ async def open_field_conversation(
     customer: Customer = Depends(current_customer),
 ) -> dict:
     await get_owned_application(db, customer.id, application_id)
-    field_context = index_form_fields(await get_form_definition(db)).get(field_id)
+    field_context = index_form_fields(get_form_definition()).get(field_id)
     if not field_context or not field_context[2].get("assistance_enabled"):
         raise HTTPException(404, "Assisted field not found")
 

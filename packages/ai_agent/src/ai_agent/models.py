@@ -46,7 +46,11 @@ class GroundingRecord(BaseModel):
     title: str
     content: str
     source_ids: list[str] = Field(default_factory=list)
+    source_titles: dict[str, str] = Field(default_factory=dict)
     status: str | None = None
+    # Optional pack metadata: when supplied, enforce active-field relevance locally.
+    applicable_field_ids: list[str] = Field(default_factory=list)
+    applicable_product_ids: list[str] = Field(default_factory=list)
 
 
 class AgentRequest(BaseModel):
@@ -56,7 +60,7 @@ class AgentRequest(BaseModel):
 
     request_id: str
     conversation_id: str
-    product_id: str
+    product_id: str | None
     stage: StageContext
     field: FieldContext
     relevant_customer_context: dict[str, Any] = Field(default_factory=dict)

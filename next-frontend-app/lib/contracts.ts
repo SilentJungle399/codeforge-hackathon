@@ -32,8 +32,9 @@ export type ConversationResponse = { conversation_id: string; field_id: string; 
 export type ApplicationResponse = { application_id: string; status?: string; answers?: Record<string, string>; [key: string]: unknown };
 export type AuthResponse = { access_token?: string; token_type?: string; customer?: { id?: string; name?: string; email?: string }; [key: string]: unknown };
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/$/, "");
-export const MOCK_MODE = process.env.NEXT_PUBLIC_USE_MOCKS === "true" || (!API_BASE && process.env.NEXT_PUBLIC_USE_MOCKS !== "false");
+// Integrated mode is the default. Mocks are an explicit opt-in for isolated UI demos.
+export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
+export const MOCK_MODE = process.env.NEXT_PUBLIC_USE_MOCKS === "true";
 export const apiUrl = (path: string) => `${API_BASE}/api/v1${path}`;
 
 export async function request<T>(path: string, options: RequestInit = {}, token?: string): Promise<T> {

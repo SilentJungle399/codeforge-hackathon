@@ -1,59 +1,23 @@
-"""Shared backend-to-agent request and event contract plus a deterministic stub."""
+"""Adapter from the backend's trusted request to the importable AI package."""
 
-from dataclasses import dataclass
-from typing import AsyncIterator, Literal
+from collections.abc import AsyncIterator
 
+from ai_agent import AgentConfig, AgentEvent, AgentRequest, stream_answer
 
-@dataclass
-class AgentRequest:
-    request_id: str
-    conversation_id: str
-    product_id: str | None
-    stage: dict
-    field: dict
-    relevant_customer_context: dict
-    conversation_history: list[dict]
-    user_message: str
-    grounding_context: list[dict]
+from .config import settings
 
 
-@dataclass
-class AgentEvent:
-    type: Literal["token", "source", "complete", "needs_human", "error"]
-    text: str = ""
-    source_id: str = ""
-    title: str = ""
-    reason_code: str = ""
-    code: str = ""
-    message: str = ""
+def _agent_config() -> AgentConfig:
+    """Pass API settings explicitly so the package uses the same deployment config."""
+    return AgentConfig(
+        llm_base_url=settings.llm_base_url,
+        llm_api_key=settings.llm_api_key,
+        llm_model=settings.llm_model,
+        llm_timeout_seconds=settings.llm_timeout_seconds,
+    )
 
 
 async def stream_agent(request: AgentRequest) -> AsyncIterator[AgentEvent]:
-    """Yield deterministic events; fail closed when no approved grounding exists."""
-    if not request.grounding_context:
-        yield AgentEvent(
-            type="needs_human",
-            text=(
-                "I cannot answer this reliably from the approved information "
-                "available. Please contact a human representative."
-            ),
-            reason_code="INSUFFICIENT_APPROVED_INFORMATION",
-        )
-        return
-
-    answer = (
-        "I can help explain this field using the approved information available. "
-        + request.grounding_context[0]["content"]
-    )
-    for offset in range(0, len(answer), 32):
-        yield AgentEvent(type="token", text=answer[offset : offset + 32])
-
-    for record in request.grounding_context:
-        for source_id in record.get("source_ids", []):
-            yield AgentEvent(
-                type="source",
-                source_id=source_id,
-                title=record["title"],
-            )
-
-    yield AgentEvent(type="complete")
+    """Stream typed package events for one field-scoped conversation turn."""
+    async for event in stream_answer(request, config=_agent_config()):
+        yield event

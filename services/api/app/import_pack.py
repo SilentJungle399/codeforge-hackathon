@@ -9,7 +9,8 @@ from typing import Any
 from .db import AsyncSessionLocal
 from .models import FormDefinition, KnowledgeRecord, ProductRecord, SourceRecord
 
-SCHEMA_VERSION = "1.0"
+SUPPORTED_SCHEMA_VERSIONS = {"1.0", "1.0.0"}
+DEFAULT_PACK_ROOT = Path(__file__).resolve().parents[3] / "company-data"
 REQUIRED_ASSISTED_FIELDS = {
     "policy_type",
     "sum_insured",
@@ -59,14 +60,27 @@ def validate_pack(root: Path) -> tuple:
     manifest = read_json(root / "manifest.json")
     _validate_manifest(root, manifest)
 
-    company = read_json(root / "company.json")
+    company = read_json(root / manifest.get("company_file", "company.json"))
     _validate_company(company)
 
-    form_paths = _files_with_prefix(root, manifest["files"], "forms/")
-    product_paths = _files_with_prefix(root, manifest["files"], "products/")
-    knowledge_paths = _files_with_prefix(root, manifest["files"], "knowledge/")
-    source_path = root / "sources.json"
-    if not form_paths or not product_paths or "sources.json" not in manifest["files"]:
+    # Accept both the PROJECT-SPEC pack manifest and the earlier flat `files`
+    # inventory used by the API's initial fixtures.
+    if "files" in manifest:
+        files = manifest["files"]
+        form_files = _files_with_prefix(files, "forms/")
+        product_files = _files_with_prefix(files, "products/")
+        knowledge_files = _files_with_prefix(files, "knowledge/")
+        source_file = "sources.json"
+    else:
+        form_files = manifest.get("form_files", [])
+        product_files = manifest.get("product_files", [])
+        knowledge_files = manifest.get("knowledge_files", [])
+        source_file = manifest.get("sources_file", "sources.json")
+    form_paths = [root / name for name in form_files]
+    product_paths = [root / name for name in product_files]
+    knowledge_paths = [root / name for name in knowledge_files]
+    source_path = root / source_file
+    if len(form_paths) != 1 or not product_paths or not source_path.is_file():
         raise ValueError("Manifest must list form, product, and sources files")
 
     form = read_json(form_paths[0])
@@ -77,6 +91,13 @@ def validate_pack(root: Path) -> tuple:
 
     sources = read_json(source_path)
     source_ids = _validate_sources(sources)
+    for product in products:
+        unknown_sources = set(product.get("source_ids", [])) - source_ids
+        if unknown_sources:
+            raise ValueError(
+                f"Product {product['id']} references unknown sources: "
+                + ", ".join(sorted(unknown_sources))
+            )
 
     knowledge = _load_knowledge_records(knowledge_paths)
     _validate_knowledge(knowledge, source_ids, product_ids, field_ids, stage_ids)
@@ -85,21 +106,28 @@ def validate_pack(root: Path) -> tuple:
 
 
 def _validate_manifest(root: Path, manifest: dict) -> None:
-    required_keys = {"schema_version", "data_version", "product_type", "files"}
+    required_keys = {"schema_version", "data_version", "product_type"}
     missing_keys = required_keys - manifest.keys()
+    if "files" not in manifest and not {
+        "company_file", "sources_file", "form_files", "product_files", "knowledge_files"
+    }.issubset(manifest):
+        missing_keys.add("company-data file lists")
     if missing_keys:
         raise ValueError(f"Manifest missing: {', '.join(sorted(missing_keys))}")
-    if str(manifest["schema_version"]) != SCHEMA_VERSION:
+    if str(manifest["schema_version"]) not in SUPPORTED_SCHEMA_VERSIONS:
         raise ValueError(
             f"Unsupported schema_version {manifest['schema_version']}; "
-            f"expected {SCHEMA_VERSION}"
+            f"expected one of {', '.join(sorted(SUPPORTED_SCHEMA_VERSIONS))}"
         )
     if manifest["product_type"] != "health_insurance":
         raise ValueError("Only health_insurance packs are supported")
-    if "company.json" not in manifest["files"]:
-        raise ValueError("Manifest must list company.json")
+    filenames = _manifest_files(manifest)
+    if not filenames:
+        raise ValueError("Manifest must list the company-data pack files")
+    if manifest.get("company_file", "company.json") not in filenames:
+        raise ValueError("Manifest must list its company file")
 
-    for filename in manifest["files"]:
+    for filename in filenames:
         file_path = (root / filename).resolve()
         if root.resolve() not in file_path.parents or not file_path.is_file():
             raise ValueError(f"Pack file missing or outside pack: {filename}")
@@ -110,8 +138,20 @@ def _validate_company(company: dict) -> None:
         raise ValueError("Company record must explicitly identify fictional/demo data")
 
 
-def _files_with_prefix(root: Path, filenames: list[str], prefix: str) -> list[Path]:
-    return [root / filename for filename in filenames if filename.startswith(prefix)]
+def _manifest_files(manifest: dict) -> list[str]:
+    if "files" in manifest:
+        return manifest["files"]
+    return list(dict.fromkeys([
+        manifest.get("company_file", "company.json"),
+        manifest.get("sources_file", "sources.json"),
+        *manifest.get("form_files", []),
+        *manifest.get("product_files", []),
+        *manifest.get("knowledge_files", []),
+    ]))
+
+
+def _files_with_prefix(filenames: list[str], prefix: str) -> list[str]:
+    return [filename for filename in filenames if filename.startswith(prefix)]
 
 
 def _validate_form(form: dict) -> tuple[set[str], set[str]]:
@@ -121,9 +161,10 @@ def _validate_form(form: dict) -> tuple[set[str], set[str]]:
         raise ValueError("Form must contain stages[] and fields[]")
 
     stage_ids = {stage.get("id") for stage in form["stages"]}
+    section_ids = {section.get("id") for section in form.get("sections", [])}
     field_ids: set[str] = set()
     for field in form["fields"]:
-        _validate_form_field(field, stage_ids, field_ids)
+        _validate_form_field(field, stage_ids, section_ids, field_ids)
 
     missing_fields = REQUIRED_ASSISTED_FIELDS - field_ids
     if missing_fields:
@@ -135,7 +176,10 @@ def _validate_form(form: dict) -> tuple[set[str], set[str]]:
 
 
 def _validate_form_field(
-    field: dict, stage_ids: set[str], known_field_ids: set[str]
+    field: dict,
+    stage_ids: set[str],
+    section_ids: set[str],
+    known_field_ids: set[str],
 ) -> None:
     required_keys = (
         "id",
@@ -157,6 +201,8 @@ def _validate_form_field(
         raise ValueError(f"Duplicate form field: {field_id}")
     if field["stage_id"] not in stage_ids:
         raise ValueError(f"Unknown stage for form field: {field_id}")
+    if section_ids and field["section_id"] not in section_ids:
+        raise ValueError(f"Unknown section for form field: {field_id}")
     if field["input_type"] not in SUPPORTED_INPUT_TYPES:
         raise ValueError(f"Unsupported input_type for form field: {field_id}")
     if not isinstance(field["options"], list):
@@ -291,7 +337,7 @@ async def import_pack(root: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pack", nargs="?", default="../../company-data")
+    parser.add_argument("pack", nargs="?", default=str(DEFAULT_PACK_ROOT))
     args = parser.parse_args()
     asyncio.run(import_pack(Path(args.pack).resolve()))
 

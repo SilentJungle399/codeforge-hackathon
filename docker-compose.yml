@@ -1,0 +1,33 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-}
+      APP_ENV: ${APP_ENV:-production}
+      API_BASE_URL: ${API_BASE_URL:-http://localhost:8000}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      AUTH_TOKEN_TTL_MINUTES: ${AUTH_TOKEN_TTL_MINUTES:-720}
+      CONNECTION_TICKET_TTL_SECONDS: ${CONNECTION_TICKET_TTL_SECONDS:-60}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-30}
+    expose:
+      - "8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: next-frontend-app/Dockerfile
+      args:
+        # This value is compiled into the browser bundle; use the public API URL.
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    restart: unless-stopped
+    depends_on:
+      - api
+    expose:
+      - "3000"

@@ -52,7 +52,7 @@ class TestAgentGroundingAndStreaming(unittest.IsolatedAsyncioTestCase):
         sources = [e for e in events if isinstance(e, SourceEvent)]
         self.assertEqual("".join(tokens), "Sum Insured is the maximum annual coverage.")
         self.assertEqual(len(sources), 1)
-        self.assertEqual(sources[0].source_id, "rec-sum-insured")
+        self.assertEqual(sources[0].source_id, "src-demo-product")
         self.assertIsInstance(events[-1], CompleteEvent)
         self.assertEqual(len(fake.recorded_messages), 1)
 
@@ -83,6 +83,28 @@ class TestAgentGroundingAndStreaming(unittest.IsolatedAsyncioTestCase):
         events = await _collect_events(req, llm_client=fake)
 
         self.assertEqual(len(events), 1)
+        self.assertIsInstance(events[0], NeedsHumanEvent)
+        self.assertEqual(events[0].reason_code, "INSUFFICIENT_APPROVED_INFORMATION")
+        self.assertEqual(fake.recorded_messages, [])
+
+    async def test_grounding_for_another_field_is_filtered(self) -> None:
+        req = make_field_request("sum_insured")
+        req.grounding_context[0].applicable_field_ids = ["policy_period"]
+        fake = FakeLLMClient(["Should never be called"])
+
+        events = await _collect_events(req, llm_client=fake)
+
+        self.assertIsInstance(events[0], NeedsHumanEvent)
+        self.assertEqual(events[0].reason_code, "INSUFFICIENT_APPROVED_INFORMATION")
+        self.assertEqual(fake.recorded_messages, [])
+
+    async def test_grounding_for_another_product_is_filtered(self) -> None:
+        req = make_field_request("sum_insured")
+        req.grounding_context[0].applicable_product_ids = ["different-product"]
+        fake = FakeLLMClient(["Should never be called"])
+
+        events = await _collect_events(req, llm_client=fake)
+
         self.assertIsInstance(events[0], NeedsHumanEvent)
         self.assertEqual(events[0].reason_code, "INSUFFICIENT_APPROVED_INFORMATION")
         self.assertEqual(fake.recorded_messages, [])

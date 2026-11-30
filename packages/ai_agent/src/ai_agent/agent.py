@@ -47,10 +47,16 @@ def _build_source_events(approved_grounding: list[GroundingRecord]) -> list[Sour
     seen: set[str] = set()
     events: list[SourceEvent] = []
     for record in approved_grounding:
-        if record.record_id in seen:
-            continue
-        seen.add(record.record_id)
-        events.append(SourceEvent(source_id=record.record_id, title=record.title))
+        for source_id in record.source_ids:
+            if source_id in seen:
+                continue
+            seen.add(source_id)
+            events.append(
+                SourceEvent(
+                    source_id=source_id,
+                    title=record.source_titles.get(source_id, record.title),
+                )
+            )
     return events
 
 
@@ -80,7 +86,11 @@ async def stream_answer(
         )
         return
 
-    approved_grounding = filter_approved_grounding(parsed_request.grounding_context)
+    approved_grounding = filter_approved_grounding(
+        parsed_request.grounding_context,
+        active_field_id=parsed_request.field.id,
+        active_product_id=parsed_request.product_id,
+    )
     if not approved_grounding:
         yield NeedsHumanEvent(
             text=_DEFAULT_NEEDS_HUMAN_TEXT,

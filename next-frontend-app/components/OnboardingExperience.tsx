@@ -75,6 +75,7 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 	const [fullName, setFullName] = useState("");
 	const [token, setToken] = useState("");
 	const [applicationId, setApplicationId] = useState("");
+	const [completedStageIds, setCompletedStageIds] = useState<string[]>([]);
 	const [form, setForm] = useState<FormDefinition | null>(null);
 	const [loadError, setLoadError] = useState("");
 	const [stepIndex, setStepIndex] = useState(0);
@@ -113,12 +114,23 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 			return;
 		}
 		try {
-			const app = await request<ApplicationResponse>(
-				"/applications",
-				{ method: "POST", body: JSON.stringify({ product_type: "health_insurance" }) },
-				authToken
-			);
+			const accountKey = window.localStorage.getItem("onboarding_email") || "unknown";
+			const applicationStorageKey = `onboarding_application_${accountKey.toLowerCase()}`;
+			const storedApplicationId = window.localStorage.getItem(applicationStorageKey);
+			let app: ApplicationResponse;
+			try {
+				app = await request<ApplicationResponse>(
+					"/applications",
+					{ method: "POST", body: JSON.stringify(storedApplicationId ? { application_id: storedApplicationId } : {}) },
+					authToken
+				);
+			} catch (error) {
+				if (!storedApplicationId || !(error instanceof Error) || !error.message.includes("not found")) throw error;
+				window.localStorage.removeItem(applicationStorageKey);
+				app = await request<ApplicationResponse>("/applications", { method: "POST", body: JSON.stringify({}) }, authToken);
+			}
 			setApplicationId(app.application_id);
+			window.localStorage.setItem(applicationStorageKey, app.application_id);
 			const savedApplication = await request<ApplicationResponse>(
 				`/applications/${encodeURIComponent(app.application_id)}`,
 				{},
@@ -126,6 +138,9 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 			);
 			if (savedApplication.answers && typeof savedApplication.answers === "object")
 				setValues(savedApplication.answers);
+			const progress = savedApplication.progress as { completed_stage_ids?: string[] } | undefined;
+			const completed = progress?.completed_stage_ids || [];
+			setCompletedStageIds(completed);
 			const config = await request<FormDefinition>(
 				`/applications/${encodeURIComponent(app.application_id)}/form`,
 				{},
@@ -134,6 +149,8 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 			const issues = validateFormDefinition(config);
 			if (issues.length) throw new Error(`Form configuration is invalid: ${issues.join(" ")}`);
 			setForm(config);
+			const savedStageIndex = config.stages.findIndex((item) => item.id === savedApplication.current_stage_id);
+			setStepIndex(savedStageIndex >= 0 ? savedStageIndex : 0);
 			setIsAuthenticated(true);
 		} catch (error) {
 			setLoadError(
@@ -180,7 +197,7 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 				router.push("/onboarding");
 				return;
 			}
-			// Auth body and response are kept here as the backend's exact schema is not yet published.
+			// These payloads follow contracts/http-api.md and the FastAPI request models.
 			const path = authMode === "register" ? "/auth/register" : "/auth/login";
 			const auth = await request<AuthResponse>(path, {
 				method: "POST",
@@ -217,13 +234,13 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 		});
 		setSaved(false);
 	};
-	const saveAnswers = async (): Promise<boolean> => {
+	const saveAnswers = async (currentStageId?: string, completed = completedStageIds): Promise<boolean> => {
 		if (!applicationId || !form) return false;
 		try {
 			if (!MOCK_MODE)
 				await request(
 					`/applications/${encodeURIComponent(applicationId)}/answers`,
-					{ method: "PATCH", body: JSON.stringify({ answers: values }) },
+					{ method: "PATCH", body: JSON.stringify({ answers: values, current_stage_id: currentStageId, completed_stage_ids: completed }) },
 					token
 				);
 			setSaved(true);
@@ -242,8 +259,16 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 		}
 		setFieldErrors((current) => ({ ...current, ...errors }));
 		if (Object.keys(errors).length) return;
-		if (!(await saveAnswers())) return;
-		if (stepIndex < stages.length - 1) setStepIndex((current) => current + 1);
+		const nextStage = stages[stepIndex + 1];
+		const completed = stage ? [...new Set([...completedStageIds, stage.id])] : completedStageIds;
+		if (!(await saveAnswers(nextStage?.id || stage?.id, completed))) return;
+		setCompletedStageIds(completed);
+		if (nextStage) setStepIndex((current) => current + 1);
+	};
+	const navigateToStep = async (index: number) => {
+		if (index === stepIndex || index < 0 || index >= stages.length) return;
+		if (!(await saveAnswers(stages[index]?.id, completedStageIds))) return;
+		setStepIndex(index);
 	};
 
 	const connectConversation = async (field: FormField) => {
@@ -485,7 +510,7 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 				<ApplicationSidebar
 					stages={stages}
 					stepIndex={stepIndex}
-					onStepChange={setStepIndex}
+					onStepChange={(index) => void navigateToStep(index)}
 				/>
 				<section className="form-area">
 					<div className="form-content">
@@ -590,7 +615,7 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 								<button
 									className="text-button"
 									disabled={stepIndex === 0}
-									onClick={() => setStepIndex((value) => Math.max(0, value - 1))}
+									onClick={() => void navigateToStep(stepIndex - 1)}
 								>
 									<Icon name="back" size={17} /> Back
 								</button>

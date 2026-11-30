@@ -85,7 +85,6 @@
       "options": [],
       "required": true,
       "assistance_enabled": false,
-      "help_topic": null,
       "validation": {
         "min_length": 2,
         "max_length": 100
@@ -101,7 +100,6 @@
       "options": [],
       "required": true,
       "assistance_enabled": false,
-      "help_topic": null,
       "validation": {
         "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
       }
@@ -116,7 +114,6 @@
       "options": [],
       "required": true,
       "assistance_enabled": false,
-      "help_topic": null,
       "validation": {
         "pattern": "^[0-9]{10}$"
       }
@@ -202,7 +199,6 @@
       ],
       "required": true,
       "assistance_enabled": false,
-      "help_topic": null,
       "validation": {}
     },
     {
@@ -276,7 +272,6 @@
       ],
       "required": true,
       "assistance_enabled": false,
-      "help_topic": null,
       "validation": {}
     },
     {
@@ -289,7 +284,6 @@
       "options": [],
       "required": true,
       "assistance_enabled": false,
-      "help_topic": null,
       "validation": {
         "min_length": 5,
         "max_length": 30
@@ -327,7 +321,6 @@
       "options": [],
       "required": false,
       "assistance_enabled": false,
-      "help_topic": null,
       "validation": {
         "max_length": 500
       }
@@ -364,7 +357,6 @@
       "options": [],
       "required": false,
       "assistance_enabled": false,
-      "help_topic": null,
       "validation": {
         "max_length": 500
       }
@@ -401,7 +393,6 @@
       "options": [],
       "required": false,
       "assistance_enabled": false,
-      "help_topic": null,
       "validation": {
         "max_length": 100
       }

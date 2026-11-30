@@ -11,9 +11,9 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Edit `services/api/.env` with your PostgreSQL username, password, host, port and database name. Use the `postgresql+asyncpg://` URL scheme. `config.py` loads that file by its path, so these commands work from this directory. Environment variables already set by your shell or deployment override `.env`. PostgreSQL is the only supported database; HTTP and WebSocket database access use SQLAlchemy's asynchronous engine and `asyncpg`. Generate a unique `AUTH_SECRET`; do not commit `.env`.
+Edit `services/api/.env` with your PostgreSQL username, password, host, port and database name. Use the `postgresql+asyncpg://` URL scheme. `WEB_ORIGIN` accepts a comma-separated list of exact frontend origins; the example includes `localhost:3000` and `127.0.0.1:3000` for local development. `config.py` loads that file by its path, so these commands work from this directory. Environment variables already set by your shell or deployment override `.env`. PostgreSQL is the only supported database; HTTP and WebSocket database access use SQLAlchemy's asynchronous engine and `asyncpg`. Generate a unique `AUTH_SECRET`; do not commit `.env`.
 
-## Migrations, import and run
+## Migrations and run
 
 Run these commands from `services/api` after setting `DATABASE_URL` in `.env`:
 
@@ -21,10 +21,7 @@ Run these commands from `services/api` after setting `DATABASE_URL` in `.env`:
 # Create every table from the committed migrations.
 alembic upgrade head
 
-# Import the company's form, product, knowledge, and source records.
-python -m app.import_pack ..\..\company-data
-
-# Start the API.
+# Start the API. It reads the repository's company-data/ JSON files directly.
 uvicorn app.main:app --reload
 ```
 
@@ -39,7 +36,9 @@ alembic current
 
 Autogenerate compares `app.models` with the connected PostgreSQL schema. Always review generated operations before applying them. Do not edit an already-applied migration; add a new revision for later changes. `alembic upgrade head` is safe to rerun and applies only revisions not already recorded.
 
-The repository currently has no `company-data/` pack. The importer deliberately exits with a validation error until the company-data workstream supplies it; the API will not fabricate form or product facts. `python -m app.import_pack <pack-directory>` validates schema version `1.0`, manifest file paths, required form/knowledge fields and knowledge source references. Draft entries are stored with their status but retrieval queries only `approved` records.
+The backend reads the form, products, knowledge, and source records directly from the repository `company-data/` JSON files and caches them for the process lifetime. It does not load company data from PostgreSQL or require a pack import. The API still uses PostgreSQL for customer accounts, applications, answers, and conversations, so apply the operational database migrations before starting it. The pack directory is resolved from the backend source location, independent of the current working directory.
+
+The authenticated `GET /api/v1/products` endpoint returns approved health-insurance products from those JSON files. The form endpoint returns the pack's form definition; neither source is duplicated in frontend constants.
 
 Interactive OpenAPI is available at `/docs`; health is `/health`.
 
@@ -49,7 +48,7 @@ HTTP authentication uses a short-lived HMAC-signed bearer token and PBKDF2-SHA25
 
 ## Agent and retrieval
 
-`app.agent.stream_agent` is the deterministic standalone stub implementing the shared async event interface. It returns needs-human when no approved relevant knowledge is available. Replace it with the adapter to `packages/ai_agent` when that package exists; do not add general-memory answering as a fallback. Retrieval currently filters exact product, field and stage applicability, with empty applicability meaning global. This small provider function can be replaced without changing HTTP or WebSocket contracts.
+`app.agent.stream_agent` adapts the importable `packages/ai_agent` package to the backend's WebSocket relay. The package receives the trusted request assembled from the active field, same-field history, minimal linked customer answers, and approved retrieved records. Its OpenAI-compatible endpoint is configured through the API's `LLM_*` environment settings; the browser never receives provider credentials. Missing approved grounding and policy-boundary requests fail closed as `needs_human`. Retrieval filters exact product, field and stage applicability, with empty applicability meaning global.
 
 ## API and WebSocket examples
 

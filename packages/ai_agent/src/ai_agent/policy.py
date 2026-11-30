@@ -46,13 +46,35 @@ class PolicyDecision:
     message: str = ""
 
 
-def filter_approved_grounding(records: list[GroundingRecord]) -> list[GroundingRecord]:
-    """Return only non-empty grounding records that are approved (or unmarked by backend)."""
+def filter_approved_grounding(
+    records: list[GroundingRecord],
+    *,
+    active_field_id: str | None = None,
+    active_product_id: str | None = None,
+) -> list[GroundingRecord]:
+    """Keep usable records and enforce field scope when pack metadata is present.
+
+    The shared request contract omits status and applicability metadata because the
+    backend is responsible for retrieving approved, relevant records. If the backend
+    supplies those optional fields, reject explicit non-approved or mismatched records.
+    """
     approved: list[GroundingRecord] = []
     for record in records:
-        if not record.content or not record.content.strip():
+        if not record.content or not record.content.strip() or not record.source_ids:
             continue
         if record.status is not None and record.status.strip().lower() != "approved":
+            continue
+        if (
+            active_field_id
+            and record.applicable_field_ids
+            and active_field_id not in record.applicable_field_ids
+        ):
+            continue
+        if (
+            active_product_id
+            and record.applicable_product_ids
+            and active_product_id not in record.applicable_product_ids
+        ):
             continue
         approved.append(record)
     return approved

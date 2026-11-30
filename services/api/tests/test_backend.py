@@ -11,10 +11,12 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from sqlalchemy.pool import NullPool
 
+import app.main as main_module
+import app.context as context_module
+import app.helpers as helpers_module
 from app.db import Base, get_db
 from app.import_pack import validate_pack
 from app.main import app
-from app.models import FormDefinition, KnowledgeRecord, ProductRecord
 
 FORM = {
     "form_id": "demo-form",
@@ -36,6 +38,35 @@ FORM = {
         }
         for field_id in ("sum_insured", "policy_type")
     ],
+}
+TEST_COMPANY_DATA = {
+    "form": FORM,
+    "products": {
+        "demo-product": {
+            "id": "demo-product",
+            "name": "Synthetic demo product",
+            "product_type": "health_insurance",
+            "status": "approved",
+        }
+    },
+    "knowledge": [
+        {
+            "id": status,
+            "title": status,
+            "content": content,
+            "content_type": "field_explanation",
+            "status": status,
+            "applicable_product_ids": ["demo-product"],
+            "applicable_field_ids": ["sum_insured"],
+            "applicable_stage_ids": ["coverage"],
+            "source_ids": ["source-1"] if status == "approved" else [],
+        }
+        for status, content in (
+            ("approved", "Approved explanation."),
+            ("draft", "Must not be used."),
+        )
+    ],
+    "sources": {},
 }
 
 
@@ -75,43 +106,12 @@ def client(monkeypatch):
             yield session
 
     app.dependency_overrides[get_db] = override_database
+    monkeypatch.setattr(main_module, "get_company_data", lambda: TEST_COMPANY_DATA)
+    monkeypatch.setattr(helpers_module, "get_company_data", lambda: TEST_COMPANY_DATA)
+    monkeypatch.setattr(context_module, "get_company_data", lambda: TEST_COMPANY_DATA)
     import app.websocket as websocket_module
 
     monkeypatch.setattr(websocket_module, "AsyncSessionLocal", session_factory)
-
-    async def seed_test_data():
-        async with session_factory.begin() as session:
-            session.add(FormDefinition(id="demo-form", version="1", content=FORM))
-            session.add(
-                ProductRecord(
-                    id="demo-product",
-                    content={
-                        "id": "demo-product",
-                        "name": "Synthetic demo product",
-                        "status": "approved",
-                    },
-                )
-            )
-            for status, content in (
-                ("approved", "Approved explanation."),
-                ("draft", "Must not be used."),
-            ):
-                session.add(
-                    KnowledgeRecord(
-                        id=status,
-                        title=status,
-                        content=content,
-                        content_type="field_explanation",
-                        status=status,
-                        applicable_product_ids=["demo-product"],
-                        applicable_field_ids=["sum_insured"],
-                        applicable_stage_ids=["coverage"],
-                        source_ids=["source-1"] if status == "approved" else [],
-                        version="1",
-                    )
-                )
-
-    asyncio.run(seed_test_data())
 
     try:
         with TestClient(app) as test_client:

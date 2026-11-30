@@ -34,7 +34,8 @@ STRICT RULES:
      [[NEEDS_HUMAN:INSUFFICIENT_APPROVED_INFORMATION]]
      (or one of UNDERWRITING_NOT_SUPPORTED, MEDICAL_ADVICE_NOT_SUPPORTED, ANSWER_MODIFICATION_NOT_SUPPORTED, OUT_OF_SCOPE)
      followed by a brief, polite, customer-safe explanation of the limitation.
-5. Keep grounded answers clear, concise, neutral, and focused on the active field."""
+5. Treat each grounding record as the complete factual boundary for the answer. Do not fill gaps with general insurance knowledge, assumptions, or likely industry practice. If a detail is missing, use the needs-human marker.
+6. Keep grounded answers clear, concise, neutral, and focused on the active field."""
 
 
 def _format_options(options: list[Any]) -> str:

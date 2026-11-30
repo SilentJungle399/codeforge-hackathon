@@ -160,6 +160,8 @@ def make_field_request(
                 content=rec_content,
                 source_ids=rec_sources,
                 status=grounding_status,
+                applicable_field_ids=[field_id],
+                applicable_product_ids=["careguard-shield-health"],
             )
         ]
         if include_grounding
@@ -169,7 +171,7 @@ def make_field_request(
     return AgentRequest(
         request_id=f"req-{field_id}",
         conversation_id=f"conv-{field_id}",
-        product_id="health-demo-plan-v1",
+        product_id="careguard-shield-health",
         stage=StageContext(id=stage_id, label=stage_label),
         field=FieldContext(
             id=field_id,

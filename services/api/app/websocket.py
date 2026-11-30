@@ -40,7 +40,7 @@ async def conversation_stream(websocket: WebSocket, conversation_id: str) -> Non
             )
             return
 
-        form = await get_form_definition(db)
+        form = get_form_definition()
         field_context = index_form_fields(form).get(conversation.field_id)
         if not field_context:
             await send_error(

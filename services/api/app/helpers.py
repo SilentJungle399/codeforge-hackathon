@@ -4,7 +4,8 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .models import Application, Conversation, FormDefinition, Message
+from .company_data import get_company_data
+from .models import Application, Conversation, Message
 
 
 async def get_owned_application(
@@ -16,11 +17,8 @@ async def get_owned_application(
     return application
 
 
-async def get_form_definition(db: AsyncSession) -> dict | None:
-    form = await db.scalar(
-        select(FormDefinition).order_by(FormDefinition.version.desc())
-    )
-    return form.content if form else None
+def get_form_definition() -> dict:
+    return get_company_data()["form"]
 
 
 def index_form_fields(form: dict | None) -> dict[str, tuple[dict, dict, dict]]:
