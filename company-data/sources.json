@@ -1,0 +1,42 @@
+[
+  {
+    "id": "src-irdai-health-reg-2016",
+    "title": "IRDAI (Health Insurance) Regulations, 2016 and Standardization Guidelines",
+    "provenance_type": "official_public_source",
+    "reference_url": "https://irdai.gov.in/regulations-and-circulars",
+    "description": "Regulatory definitions and standardization guidelines for health insurance terms, including pre-existing disease definitions, waiting periods, portability, and disclosures.",
+    "is_synthetic": false
+  },
+  {
+    "id": "src-irdai-ped-guidelines-2020",
+    "title": "IRDAI Guidelines on Standardization of Exclusions in Health Insurance Contracts",
+    "provenance_type": "official_public_source",
+    "reference_url": "https://irdai.gov.in/guidelines-on-standardization-of-exclusions",
+    "description": "Specific guidelines governing waiting periods, standard exclusions, pre-existing condition (PED) 48-month/36-month lookback and disclosure definitions, and definition of medical treatments.",
+    "is_synthetic": false
+  },
+  {
+    "id": "src-public-who-bmi-standards",
+    "title": "WHO Body Mass Index (BMI) Standards and Health Indicators",
+    "provenance_type": "official_public_source",
+    "reference_url": "https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/body-mass-index",
+    "description": "Standard health measurement reference explaining height and weight utility in calculating Body Mass Index for general health profile evaluation.",
+    "is_synthetic": false
+  },
+  {
+    "id": "src-careguard-shield-spec-synthetic",
+    "title": "CareGuard Shield Health Plan Demo Product Specification",
+    "provenance_type": "synthetic_demo_data",
+    "reference_url": "internal://company-data/products/health-insurance.json",
+    "description": "Fictional product rules, sum insured slabs, family floater rules, waiting periods, room rent restrictions, and copayment structure authored solely for the hackathon prototype.",
+    "is_synthetic": true
+  },
+  {
+    "id": "src-team-authored-onboarding-glossary",
+    "title": "Team-Authored Onboarding Explanations and Guidance",
+    "provenance_type": "team_authored",
+    "reference_url": "internal://team/onboarding-guidelines",
+    "description": "Customer-facing explanatory text written by the hackathon product team to simplify complex insurance concepts for first-time applicants while respecting regulatory constraints.",
+    "is_synthetic": false
+  }
+]

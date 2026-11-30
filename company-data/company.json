@@ -1,0 +1,15 @@
+{
+  "id": "careguard-demo-health",
+  "name": "CareGuard Demo Insurance Ltd.",
+  "is_synthetic": true,
+  "is_demo": true,
+  "disclaimer": "CareGuard Demo Insurance Ltd. is a synthetic, fictional organization created strictly for demonstration and hackathon prototype purposes. It is not an authorized or licensed insurance entity, and none of its offerings represent real-world insurance policies or quotes.",
+  "brand_tagline": "Clear and honest health coverage onboarding.",
+  "regulatory_note": "Synthetic entity for prototype demonstration. Not regulated by any insurance supervisory authority.",
+  "headquarters": "Demo City, Tech Sandbox",
+  "contact": {
+    "support_email": "onboarding-support@demo.careguard.local",
+    "helpline": "1800-000-DEMO",
+    "working_hours": "Mon-Fri 09:00 - 18:00 (Demo only)"
+  }
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "kb-policy-period-explanation",
+    "title": "Policy Period Definition and Duration Options",
+    "content": "Policy period refers to the time frame during which health insurance coverage remains valid and active before renewal is necessary. The options are 1 year (annual renewal), 2 years, or 3 years.",
+    "content_type": "field_explanation",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_period"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary",
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-policy-period-purpose",
+    "title": "Why Policy Period is Selected",
+    "content": "Choosing a policy duration allows the policyholder to plan renewals and benefit from multi-year premium locks, shielding them from potential annual premium revisions during the chosen period.",
+    "content_type": "field_purpose",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_period"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-policy-period-discounts",
+    "title": "Multi-Year Premium Discount Terms",
+    "content": "Selecting a 2-year tenure provides a 7.5% discount on the total 2-year premium. Selecting a 3-year tenure provides a 12.0% discount on the total 3-year premium. The full multi-year premium must be paid upfront at the time of policy purchase.",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_period"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  }
+]

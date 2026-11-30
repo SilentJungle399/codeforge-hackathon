@@ -1,0 +1,63 @@
+[
+  {
+    "id": "kb-relationship-proposer-explanation",
+    "title": "Relationship with Proposer Explanation",
+    "content": "The 'Proposer' is the primary applicant who fills the proposal form, signs declarations, and pays the premium. This field identifies how the insured individual is related to the proposer (e.g. Self, Spouse, Son, Daughter, Father, or Mother).",
+    "content_type": "field_explanation",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "relationship_to_proposer"
+    ],
+    "applicable_stage_ids": [
+      "personal_details"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary",
+      "src-irdai-health-reg-2016"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-relationship-proposer-purpose",
+    "title": "Why Insurable Relationship is Required",
+    "content": "Insurance contracts require 'insurable interest'—a recognized legal and financial stake in the well-being of the person covered. Specifying the relationship verifies this legal insurable interest and ensures proper policy administration.",
+    "content_type": "field_purpose",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "relationship_to_proposer"
+    ],
+    "applicable_stage_ids": [
+      "personal_details"
+    ],
+    "source_ids": [
+      "src-irdai-health-reg-2016"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-relationship-proposer-faq-friends",
+    "title": "Can Friends or In-Laws Be Insured Under the Same Policy?",
+    "content": "No. Health insurance regulations require a direct insurable interest. Friends, distant relatives, and extended family cannot be insured under a single individual or family floater policy. In-laws or parents must have their own separate policy application.",
+    "content_type": "faq",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "relationship_to_proposer"
+    ],
+    "applicable_stage_ids": [
+      "personal_details"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  }
+]

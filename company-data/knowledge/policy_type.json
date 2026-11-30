@@ -1,0 +1,83 @@
+[
+  {
+    "id": "kb-policy-type-explanation",
+    "title": "Policy Type: Individual vs Family Floater",
+    "content": "This field determines how coverage is structured across individuals. An Individual Policy assigns a dedicated, independent Sum Insured to each covered person (for example, two adults each have a separate ₹5,00,000 cover). A Family Floater pools a single Sum Insured across all enrolled family members (for example, one ₹5,00,000 cover shared among the family, which any member can draw upon during the policy year).",
+    "content_type": "field_explanation",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_type"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic",
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-policy-type-purpose",
+    "title": "Why Policy Type is Requested",
+    "content": "The insurer asks for policy type to calculate underwriting risk pool, determine appropriate premium rates, and configure claim entitlement limits across household members.",
+    "content_type": "field_purpose",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_type"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-policy-type-floater-rules",
+    "title": "CareGuard Demo Family Floater Composition Rules",
+    "content": "Under the CareGuard Shield Plan (Demo), a Family Floater policy can cover up to 2 adults (self and spouse) and up to 3 dependent children (aged 91 days to 25 years). Extended family members such as parents or parents-in-law cannot be included in the same floater policy and must be enrolled under separate individual policies.",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_type"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-policy-type-faq-exhaustion",
+    "title": "What Happens When Family Floater Sum Insured is Exhausted?",
+    "content": "If one family member's treatment exhausts the entire shared Sum Insured during a policy year, no further claims can be paid for other family members in that same policy year unless the policy has an active restoration benefit. Under this base demo plan, automatic restoration is not included.",
+    "content_type": "faq",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_type"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  }
+]

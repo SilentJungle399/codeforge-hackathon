@@ -1,0 +1,62 @@
+[
+  {
+    "id": "kb-occupation-explanation",
+    "title": "Occupation Field Meaning and Options",
+    "content": "This field captures the primary vocation or day-to-day employment category of the insured person. Options include Salaried (desk/office), Self-Employed/Business, Homemaker, Student, Retired, or Industrial/High-Risk manual labor.",
+    "content_type": "field_explanation",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "occupation"
+    ],
+    "applicable_stage_ids": [
+      "personal_details"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-occupation-purpose",
+    "title": "Why Occupation is Requested in Health Onboarding",
+    "content": "Occupation helps the insurer evaluate workplace hazard exposure and environmental health risks. For example, manual industrial labor or chemical handling may carry different accidental or occupational illness risk compared to office work.",
+    "content_type": "field_purpose",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "occupation"
+    ],
+    "applicable_stage_ids": [
+      "personal_details"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-occupation-underwriting-boundary",
+    "title": "Does Occupation Result in Immediate Policy Rejection?",
+    "content": "Most occupations qualify for standard terms under the CareGuard Shield Plan. Certain hazardous occupations (e.g. underground mining, deep-sea diving, commercial aviation crew) may be referred to an underwriting officer for special review, but standard office or trade professions are accepted as normal.",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "occupation"
+    ],
+    "applicable_stage_ids": [
+      "personal_details"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  }
+]

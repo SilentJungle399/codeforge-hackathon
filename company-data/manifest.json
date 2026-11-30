@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "data_version": "1.0.0",
+  "product_type": "health_insurance",
+  "title": "CareGuard Demo Health Insurance Onboarding Data Pack",
+  "description": "Authoritative company data, multi-step health insurance form configuration, product specifications, and curated grounded knowledge for AI-assisted onboarding.",
+  "company_file": "company.json",
+  "sources_file": "sources.json",
+  "form_files": [
+    "forms/health-insurance.json"
+  ],
+  "product_files": [
+    "products/health-insurance.json"
+  ],
+  "knowledge_files": [
+    "knowledge/policy_type.json",
+    "knowledge/sum_insured.json",
+    "knowledge/policy_period.json",
+    "knowledge/relationship_to_proposer.json",
+    "knowledge/occupation.json",
+    "knowledge/height_weight.json",
+    "knowledge/pre_existing_conditions.json",
+    "knowledge/previous_illnesses_treatments.json",
+    "knowledge/previous_health_insurance.json",
+    "knowledge/glossary.json",
+    "knowledge/product_limitations.json",
+    "knowledge/draft_records.json"
+  ],
+  "created_at": "2026-11-30T17:25:00Z",
+  "updated_at": "2026-11-30T17:25:00Z"
+}
