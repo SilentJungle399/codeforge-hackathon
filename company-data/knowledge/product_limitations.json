@@ -1,0 +1,64 @@
+[
+  {
+    "id": "kb-limitations-maternity-cover",
+    "title": "Maternity and Newborn Cover Availability",
+    "content": "Maternity expenses, normal delivery, caesarean section, and newborn baby care are NOT covered under the CareGuard Shield Plan (Demo). There is no approved add-on or rider for maternity benefits in this demo product tier. If maternity coverage is essential, the applicant should speak to human assistance.",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_type",
+      "sum_insured"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-limitations-opd-consultations",
+    "title": "Outpatient (OPD) Consultations Not Covered",
+    "content": "Outpatient department (OPD) visits, routine general physician clinic consultations, and pharmacy prescription expenses that do not lead to inpatient hospitalization (at least 24 hours) or approved day care procedures are NOT covered under this demo policy.",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-limitations-international-treatment",
+    "title": "Geographical Scope of Coverage",
+    "content": "The CareGuard Shield Plan (Demo) only covers hospitalizations and medical treatments incurred within India. Medical treatments or emergency hospitalizations incurred outside the geographical boundaries of India are excluded.",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured",
+      "policy_type"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  }
+]

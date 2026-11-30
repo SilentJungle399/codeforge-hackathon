@@ -1,0 +1,84 @@
+[
+  {
+    "id": "kb-ped-explanation",
+    "title": "Pre-Existing Diseases / Conditions Definition",
+    "content": "A Pre-Existing Disease (PED) means any medical condition, ailment, injury, or disease that was diagnosed by a physician or for which medical advice or treatment was recommended or received within the 36/48 months prior to the effective date of the policy. Common examples include diabetes, hypertension, asthma, thyroid disorders, and heart conditions.",
+    "content_type": "field_explanation",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "pre_existing_conditions"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-irdai-ped-guidelines-2020",
+      "src-irdai-health-reg-2016"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-ped-purpose",
+    "title": "Why Pre-Existing Conditions Must Be Declared",
+    "content": "Insurance contracts operate under the principle of Utmost Good Faith (Uberrima Fides). Complete disclosure of pre-existing health conditions allows the insurer to fairly assess risk and assign appropriate waiting periods. Non-disclosure or concealment of known medical conditions can result in claim repudiation or policy cancellation when a claim arises.",
+    "content_type": "field_purpose",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "pre_existing_conditions"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-irdai-ped-guidelines-2020"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-ped-waiting-period-rule",
+    "title": "CareGuard Demo Waiting Period for Pre-Existing Conditions",
+    "content": "Under the CareGuard Shield Plan (Demo), declared pre-existing diseases are covered after a waiting period of 36 months (3 years) of continuous coverage. Medical expenses related to that specific pre-existing illness are not payable during these first 36 months, after which they are covered under normal terms.",
+    "content_type": "product_fact",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "pre_existing_conditions"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic",
+      "src-irdai-ped-guidelines-2020"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-ped-faq-advice-boundary",
+    "title": "Advice Boundary: Disclose All Conditions Honestly",
+    "content": "The assistant cannot advise an applicant whether or not to disclose a condition, nor can it advise omitting any medical diagnosis. The applicant must honestly declare all known medical history as recorded by their healthcare providers.",
+    "content_type": "faq",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "pre_existing_conditions"
+    ],
+    "applicable_stage_ids": [
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "1.0.0"
+  }
+]

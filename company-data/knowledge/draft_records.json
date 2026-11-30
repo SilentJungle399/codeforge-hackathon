@@ -1,0 +1,42 @@
+[
+  {
+    "id": "kb-draft-critical-illness-rider",
+    "title": "PROPOSED DRAFT: Critical Illness Lump Sum Add-On",
+    "content": "UNDER DRAFT REVIEW: A proposed rider that would pay a 100% lump sum upon first diagnosis of 15 specified critical illnesses after a 90-day waiting period. This rider has NOT been approved by underwriting for this demo release and cannot be offered to customers.",
+    "content_type": "product_fact",
+    "status": "draft",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "id": "kb-draft-wellness-rewards-program",
+    "title": "PROPOSED DRAFT: Annual Preventive Health Checkup Voucher",
+    "content": "UNDER DRAFT REVIEW: A draft proposal to provide one complimentary comprehensive annual health checkup coupon per insured adult upon renewal. Pending corporate sign-off; not currently active.",
+    "content_type": "product_fact",
+    "status": "draft",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_period"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-team-authored-onboarding-glossary"
+    ],
+    "version": "0.1.0"
+  }
+]

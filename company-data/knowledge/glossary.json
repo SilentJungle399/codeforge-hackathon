@@ -1,0 +1,87 @@
+[
+  {
+    "id": "kb-glossary-waiting-period",
+    "title": "Waiting Period Definition",
+    "content": "A waiting period is a specified duration from the policy inception date during which certain medical conditions or treatments are not covered by the insurer. Emergency accidents have zero waiting period, general non-accidental illnesses typically have a 30-day waiting period, specified ailments have a 24-month waiting period, and pre-existing conditions have a 36-month waiting period.",
+    "content_type": "glossary",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "policy_type",
+      "pre_existing_conditions",
+      "previous_health_insurance"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements",
+      "risk_questionnaire"
+    ],
+    "source_ids": [
+      "src-irdai-health-reg-2016"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-glossary-copay",
+    "title": "Co-payment (Copay) Definition",
+    "content": "Co-payment is a cost-sharing arrangement in a health insurance policy where the insured agrees to pay a fixed percentage of the admissible hospital claim amount, while the insurer pays the remaining percentage. Under CareGuard Shield Plan (Demo), co-pay is 0% for network hospital admissions under age 60, but a 20% co-pay applies if the policyholder entered coverage after age 60.",
+    "content_type": "glossary",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-irdai-health-reg-2016",
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-glossary-cashless-vs-reimbursement",
+    "title": "Cashless Hospitalization vs Reimbursement Claim",
+    "content": "Cashless hospitalization allows the insured to receive treatment at an empaneled network hospital without paying eligible hospital expenses directly out of pocket; the insurer settles admissible bills with the hospital. Reimbursement occurs when treatment is taken at a non-network hospital: the insured settles bills directly with the hospital and submits documents to the insurer for reimbursement.",
+    "content_type": "glossary",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-irdai-health-reg-2016"
+    ],
+    "version": "1.0.0"
+  },
+  {
+    "id": "kb-glossary-cumulative-bonus",
+    "title": "Cumulative Bonus (No-Claim Bonus)",
+    "content": "A Cumulative Bonus increases the effective Sum Insured by 10% for each claim-free policy renewal, up to a maximum accumulation of 50% of the base Sum Insured, without increasing the base premium.",
+    "content_type": "glossary",
+    "status": "approved",
+    "applicable_product_ids": [
+      "careguard-shield-health"
+    ],
+    "applicable_field_ids": [
+      "sum_insured",
+      "policy_period"
+    ],
+    "applicable_stage_ids": [
+      "coverage_requirements"
+    ],
+    "source_ids": [
+      "src-careguard-shield-spec-synthetic"
+    ],
+    "version": "1.0.0"
+  }
+]
