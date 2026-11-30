@@ -58,6 +58,7 @@ body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;backg
 .field-label-row>label{font-size:13px}
 .field-help{font-size:11px;gap:5px}
 .field-description{font-size:12px;margin:7px 0 10px}
+.field-error{margin:6px 0 0;color:#aa4238;font-size:11px;line-height:1.4}.form-control.invalid{border-color:#d98f87;background:#fffaf9}.composite-grid:has(input[aria-invalid="true"]){border-radius:9px;outline:1px solid #d98f87;outline-offset:3px}
 .form-control{height:46px;border-radius:9px;padding:0 13px;font-size:13px}
 .textarea-control{min-height:100px;padding:12px}
 .choice-card{min-height:43px;border-radius:9px;padding:0 13px;font-size:12px}

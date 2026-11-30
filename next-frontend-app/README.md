@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Morrow onboarding frontend
 
-## Getting Started
+Next.js customer onboarding prototype for the health insurance assistant. It renders form configuration returned by FastAPI and keeps assistant threads separate by stable field ID.
 
-First, run the development server:
+## Setup and run
+
+```bash
+npm install
+copy .env.example .env.local
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). The root route redirects to `/login`; successful sign-in opens `/onboarding`.
+
+With no `NEXT_PUBLIC_API_BASE_URL`, the app starts in standalone mock mode. Its form fixture and assistant replies are synthetic UI examples, marked in the interface as demo data. To use FastAPI, set the public origin, for example:
+
+```dotenv
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+NEXT_PUBLIC_USE_MOCKS=false
+```
+
+The app calls the `/api/v1` routes from `docs/PROJECT-SPEC.md` Sections 7.2–7.3. The backend's exact auth and application payload schemas are still unpublished; those adapter payloads currently use `{email, password}`, registration `{full_name, email, password}`, and application `{product_type: "health_insurance"}`. Update `components/OnboardingExperience.tsx` when FastAPI publishes exact examples/OpenAPI. The frontend never sends field labels, product facts, or knowledge as trusted assistant context.
+
+## Commands
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run lint
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mock demonstration
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Sign in or create an account (the mock accepts any valid form entry).
+- Navigate the configured stages and edit fields.
+- Open help for any of the nine configured help topics.
+- Ask a question, see incremental response chunks, then ask a follow-up.
+- Switch fields to see independent histories; close and reopen help without losing form answers.
+- Ask “What if information isn’t available?” to see the needs-human message and placeholder button.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Known integration limits
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- HTTP auth and application request/response details remain unresolved in the shared spec. The adapter is isolated in `app/page.tsx` and `lib/contracts.ts` for the backend contract update.
+- Authentication uses a bearer access token in local storage as a provisional adapter; the backend session mechanism remains a team decision.
+- The mock fixture illustrates the shape and interaction only. Product wording/options must come from the backend company-data form pack in integrated mode.
+- The human-assistance control is intentionally a non-functional placeholder.

@@ -4,31 +4,38 @@ export function DynamicField({
 	field,
 	value,
 	onChange,
+	error,
 }: {
 	field: FormField;
 	value: string;
 	onChange: (value: string) => void;
+	error?: string;
 }) {
 	const common = {
 		id: field.id,
 		value,
 		onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
 			onChange(e.target.value),
-		required: field.required,
-		"aria-describedby": `${field.id}-description`,
+		"aria-invalid": Boolean(error),
+		"aria-describedby": [field.description && `${field.id}-description`, error && `${field.id}-error`]
+			.filter(Boolean)
+			.join(" ") || undefined,
 	};
 	if (field.input_type === "textarea")
 		return (
 			<textarea
 				{...common}
 				rows={4}
+				required={field.required}
 				placeholder={field.validation?.placeholder || "Type your answer"}
-				className="form-control textarea-control"
+				minLength={field.validation?.min_length}
+				maxLength={field.validation?.max_length}
+				className={`form-control textarea-control ${error ? "invalid" : ""}`}
 			/>
 		);
 	if (field.input_type === "select")
 		return (
-			<select {...common} className="form-control">
+			<select {...common} required={field.required} className={`form-control ${error ? "invalid" : ""}`}>
 				<option value="">Select an option</option>
 				{field.options.map((option) => (
 					<option value={option.value} key={option.value}>
@@ -57,12 +64,16 @@ export function DynamicField({
 						<label
 							className={`choice-card ${checked ? "selected" : ""}`}
 							key={option.value}
+							style={{ width: "100%" }}
 						>
 							<input
 								type={field.input_type}
 								name={field.id}
 								value={option.value}
 								checked={checked}
+								aria-invalid={Boolean(error)}
+								aria-describedby={error ? `${field.id}-error` : undefined}
+								required={field.required && field.input_type === "radio"}
 								onChange={() =>
 									onChange(
 										field.input_type === "checkbox"
@@ -88,47 +99,49 @@ export function DynamicField({
 	if (field.input_type === "composite")
 		return (
 			<div className="composite-grid">
-				<label className="composite-input">
-					<input
-						aria-label="Height"
-						type="number"
-						min="1"
-						placeholder="Height"
-						value={value.split("|")[0] || ""}
-						onChange={(e) => onChange(`${e.target.value}|${value.split("|")[1] || ""}`)}
-					/>
-					<span>cm</span>
-				</label>
-				<label className="composite-input">
-					<input
-						aria-label="Weight"
-						type="number"
-						min="1"
-						placeholder="Weight"
-						value={value.split("|")[1] || ""}
-						onChange={(e) => onChange(`${value.split("|")[0] || ""}|${e.target.value}`)}
-					/>
-					<span>kg</span>
-				</label>
+				{(field.composite_fields || []).map((part, index) => {
+					const values = value.split("|");
+					return (
+						<label className="composite-input" key={part.id}>
+							<input
+								aria-label={part.label}
+								type={part.input_type}
+								min={part.validation?.min}
+								max={part.validation?.max}
+								minLength={part.validation?.min_length}
+								maxLength={part.validation?.max_length}
+								placeholder={part.placeholder || part.validation?.placeholder}
+								value={values[index] || ""}
+								required={part.required ?? field.required}
+								aria-invalid={Boolean(error)}
+								aria-describedby={error ? `${field.id}-error` : undefined}
+								onChange={(event) => {
+									values[index] = event.target.value;
+									onChange(values.join("|"));
+								}}
+							/>
+							{part.id === "height_cm" ? <span>cm</span> : part.id === "weight_kg" ? <span>kg</span> : null}
+						</label>
+					);
+				})}
 			</div>
 		);
+	const inputType = field.validation?.format || (field.input_type === "number" || field.input_type === "date" ? field.input_type : "text");
 	return (
 		<input
 			{...common}
-			type={
-				field.input_type === "number" || field.input_type === "date"
-					? field.input_type
-					: "text"
-			}
+			type={inputType}
 			min={field.validation?.min}
 			max={field.validation?.max}
+			minLength={field.validation?.min_length}
+			maxLength={field.validation?.max_length}
+			pattern={field.validation?.pattern}
+			required={field.required}
 			placeholder={
 				field.validation?.placeholder ||
 				(field.input_type === "text" ? "Enter your answer" : undefined)
 			}
-			className="form-control"
+			className={`form-control ${error ? "invalid" : ""}`}
 		/>
 	);
 }
-
-

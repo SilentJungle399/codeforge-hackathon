@@ -84,6 +84,7 @@ export const demoForm: FormDefinition = {
 			validation: {
 				min_length: 2,
 				max_length: 100,
+				placeholder: "As shown on your identity document",
 			},
 		},
 		{
@@ -98,6 +99,8 @@ export const demoForm: FormDefinition = {
 			assistance_enabled: false,
 			validation: {
 				pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+				format: "email",
+				placeholder: "you@example.com",
 			},
 		},
 		{
@@ -112,6 +115,8 @@ export const demoForm: FormDefinition = {
 			assistance_enabled: false,
 			validation: {
 				pattern: "^[0-9]{10}$",
+				format: "tel",
+				placeholder: "10-digit mobile number",
 			},
 		},
 		{
@@ -179,6 +184,7 @@ export const demoForm: FormDefinition = {
 					label: "Height (cm)",
 					input_type: "number",
 					placeholder: "170",
+					required: true,
 					validation: {
 						min: 50,
 						max: 250,
@@ -189,6 +195,7 @@ export const demoForm: FormDefinition = {
 					label: "Weight (kg)",
 					input_type: "number",
 					placeholder: "68",
+					required: true,
 					validation: {
 						min: 5,
 						max: 300,

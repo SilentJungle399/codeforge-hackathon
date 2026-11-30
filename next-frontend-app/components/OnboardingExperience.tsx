@@ -19,6 +19,7 @@ import type {
 	FormField,
 } from "@/lib/contracts";
 import { demoForm } from "@/lib/mock-data";
+import { validateFieldValue, validateFormDefinition } from "@/lib/form-validation.mjs";
 import {
 	addTurn,
 	appendAssistantDelta,
@@ -78,6 +79,7 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 	const [loadError, setLoadError] = useState("");
 	const [stepIndex, setStepIndex] = useState(0);
 	const [values, setValues] = useState<Record<string, string>>({});
+	const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 	const [saved, setSaved] = useState(true);
 	const [assistantField, setAssistantField] = useState<FormField | null>(null);
 	const [chats, setChats] = useState<ChatState>({});
@@ -100,6 +102,11 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 	const initApplication = useCallback(async (authToken: string) => {
 		setLoadError("");
 		if (MOCK_MODE) {
+			const issues = validateFormDefinition(demoForm);
+			if (issues.length) {
+				setLoadError(`Demo form configuration is invalid: ${issues.join(" ")}`);
+				return;
+			}
 			setApplicationId("demo-application");
 			setForm(demoForm);
 			setIsAuthenticated(true);
@@ -124,6 +131,8 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 				{},
 				authToken
 			);
+			const issues = validateFormDefinition(config);
+			if (issues.length) throw new Error(`Form configuration is invalid: ${issues.join(" ")}`);
 			setForm(config);
 			setIsAuthenticated(true);
 		} catch (error) {
@@ -201,10 +210,15 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 
 	const updateValue = (fieldId: string, value: string) => {
 		setValues((current) => setFormValue(current, fieldId, value));
+		setFieldErrors((current) => {
+			const next = { ...current };
+			delete next[fieldId];
+			return next;
+		});
 		setSaved(false);
 	};
-	const saveAnswers = async () => {
-		if (!applicationId || !form) return;
+	const saveAnswers = async (): Promise<boolean> => {
+		if (!applicationId || !form) return false;
 		try {
 			if (!MOCK_MODE)
 				await request(
@@ -213,9 +227,23 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 					token
 				);
 			setSaved(true);
+			return true;
 		} catch (error) {
 			setLoadError(error instanceof Error ? error.message : "Could not save answers.");
+			return false;
 		}
+	};
+	const goToNextStep = async () => {
+		if (!form || !stage) return;
+		const errors: Record<string, string> = {};
+		for (const field of form.fields.filter((item) => item.stage_id === stage.id)) {
+			const error = validateFieldValue(field, values[field.id] || "");
+			if (error) errors[field.id] = error;
+		}
+		setFieldErrors((current) => ({ ...current, ...errors }));
+		if (Object.keys(errors).length) return;
+		if (!(await saveAnswers())) return;
+		if (stepIndex < stages.length - 1) setStepIndex((current) => current + 1);
 	};
 
 	const connectConversation = async (field: FormField) => {
@@ -405,10 +433,7 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 		ws.send(JSON.stringify({ type: "user_message", message_id: messageId, text }));
 	};
 
-	const stages = useMemo(
-		() => (form ? [...form.stages].sort((a, b) => a.order - b.order) : []),
-		[form]
-	);
+	const stages = form ? [...form.stages].sort((a, b) => a.order - b.order) : [];
 	const stage = stages[stepIndex];
 	const sections =
 		stage && form
@@ -455,7 +480,7 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 
 	return (
 		<main className="app-shell">
-			<ApplicationHeader email={email} demo={MOCK_MODE} />
+			<ApplicationHeader email={email} />
 			<div className="workspace">
 				<ApplicationSidebar
 					stages={stages}
@@ -542,10 +567,14 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 													<DynamicField
 														field={field}
 														value={values[field.id] || ""}
+												error={fieldErrors[field.id]}
 														onChange={(value) =>
 															updateValue(field.id, value)
 														}
 													/>
+											{fieldErrors[field.id] && (
+												<p className="field-error" id={`${field.id}-error`} role="alert">{fieldErrors[field.id]}</p>
+											)}
 												</div>
 											))}
 									</div>
@@ -568,9 +597,7 @@ export default function OnboardingExperience({ view }: ExperienceProps) {
 								<button
 									className="primary-button continue-button"
 									onClick={() => {
-										void saveAnswers();
-										if (stepIndex < stages.length - 1)
-											setStepIndex((value) => value + 1);
+										void goToNextStep();
 									}}
 								>
 									{stepIndex === stages.length - 1

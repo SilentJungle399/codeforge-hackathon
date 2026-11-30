@@ -1,9 +1,27 @@
 export type InputOption = { value: string; label: string };
+export type FieldValidation = {
+  min?: number;
+  max?: number;
+  min_length?: number;
+  max_length?: number;
+  pattern?: string;
+  format?: "email" | "tel";
+  placeholder?: string;
+};
+export type CompositeField = {
+  id: string;
+  label: string;
+  input_type: "text" | "number";
+  placeholder?: string;
+  required?: boolean;
+  validation?: FieldValidation;
+};
 export type FormField = {
   id: string; stage_id: string; section_id: string; label: string; description: string;
   input_type: "text" | "textarea" | "number" | "select" | "radio" | "checkbox" | "date" | "composite";
   options: InputOption[]; required: boolean; assistance_enabled: boolean; help_topic?: string;
-  validation?: { min?: number; max?: number; placeholder?: string };
+  validation?: FieldValidation;
+  composite_fields?: CompositeField[];
 };
 export type FormStage = { id: string; title: string; order: number };
 export type FormSection = { id: string; stage_id: string; title: string; description?: string; order: number };
