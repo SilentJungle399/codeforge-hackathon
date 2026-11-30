@@ -1,0 +1,48 @@
+# Environment files and secrets. Keep example templates committed.
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Python packaging and build output
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Tests, coverage, and type/lint caches
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+
+# Local databases, logs, and runtime files
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.pid
+
+# Node/Next.js artifacts (for the frontend workstream)
+node_modules/
+.next/
+out/
+
+# Editor and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
